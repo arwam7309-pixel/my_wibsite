@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - Arwa Mohamed Ahmed Ali</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #1abc9c;
+            --text-color: #333;
+            --light-gray: #f4f7f6;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--light-gray);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--white);
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 40px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        header .title {
+            font-size: 1.2rem;
+            color: var(--accent-color);
+            font-weight: 500;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            font-size: 0.9rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .contact-item i { color: var(--accent-color); }
+        .contact-item a { color: #fff; text-decoration: none; }
+
+        .content { padding: 40px; }
+
+        section { margin-bottom: 35px; }
+
+        h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .entry { margin-bottom: 20px; }
+        
+        .entry-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .entry h3 { font-size: 1.1rem; color: var(--primary-color); }
+        .date { font-style: italic; color: #777; font-size: 0.9rem; }
+        .university { font-weight: 700; color: #555; }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-category h3 {
+            font-size: 1rem;
+            margin-bottom: 10px;
+            color: #444;
+        }
+
+        .skill-list { list-style: none; }
+
+        .skill-list li {
+            background: #f0f0f0;
+            margin-bottom: 5px;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-right: 5px;
+        }
+
+        /* Project Cards */
+        .project-card {
+            border-left: 4px solid var(--accent-color);
+            padding-left: 15px;
+            margin-bottom: 20px;
+        }
+
+        .project-card h3 {
+            font-size: 1.1rem;
+            color: var(--primary-color);
+        }
+
+        /* CERTIFICATE STYLING - CLICKABLE */
+        .cert-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .cert-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .cert-item:hover {
+            background-color: #e8f8f5;
+            border-color: var(--accent-color);
+            transform: translateX(5px);
+        }
+
+        .cert-item i { 
+            color: var(--accent-color);
+            font-size: 0.9rem;
+        }
+
+        .cert-item .click-hint {
+            font-size: 0.7rem;
+            color: #999;
+            margin-left: auto;
+            display: none;
+        }
+
+        .cert-item:hover .click-hint {
+            display: block;
+        }
+
+        /* Soft Skills */
+        .soft-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .soft-badge {
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .lang-grid { display: flex; gap: 30px; }
+        .lang-item span { font-weight: bold; color: var(--primary-color); }
+
+        /* ===================== MODAL / POPUP STYLES ===================== */
+        .modal {
+            display: none; /* Hidden by default */
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.85);
+            animation: fadeIn 0.3s;
+        }
+
+        .modal-content {
+            margin: auto;
+            display: block;
+            max-width: 90%;
+            max-height: 90%;
+            margin-top: 5%;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        .modal-caption {
+            text-align: center;
+            color: #fff;
+            padding: 15px;
+            font-size: 1.1rem;
+        }
+
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: #fff;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .close:hover { color: var(--accent-color); }
+
+        @keyframes fadeIn {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.8rem; }
+            .contact-info { flex-direction: column; gap: 10px; }
+            .cert-list { grid-template-columns: 1fr; }
+            .entry-header { flex-direction: column; align-items: flex-start; }
+            .modal-content { width: 95%; margin-top: 30%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>ARWA MOHAMED AHMED ALI</h1>
+            <div class="title">Geomatics & AI Student</div>
+            
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <a href="tel:01207074025">01207074025</a>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <a href="mailto:arwam7309@gmail.com">arwam7309@gmail.com</a>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Ismailia, Egypt</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="content">
+            <section>
+                <h2>Career Objective</h2>
+                <p>Motivated Geomatics and Artificial Intelligence student with strong technical skills in Web Development, GIS, Remote Sensing, and Programming. Seeking an opportunity to gain professional experience and develop technical/administrative skills.</p>
+            </section>
+
+            <section>
+                <h2>Education</h2>
+                <div class="entry">
+                    <div class="entry-header">
+                        <h3>Faculty of Arts, Suez Canal University</h3>
+                        <span class="date">Expected: 2027</span>
+                    </div>
+                    <div class="university">Department: Geomatics and Artificial Intelligence</div>
+                    <p>GPA: 3.36</p>
+                </div>
+            </section>
+
+            <section>
+                <h2>Technical Skills</h2>
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h3>Programming</h3>
+                        <ul class="skill-list">
+                            <li>Python</li>
+                            <li>C++</li>
+                            <li>JavaScript</li>
+                            <li>HTML & CSS</li>
+                        </ul>
+                    </div>
+                    <div class="skill-category">
+                        <h3>GIS & RS</h3>
+                        <ul class="skill-list">
+                            <li>ArcGIS Pro</li>
+                            <li>ArcMap</li>
+                            <li>Spatial Analysis</li>
+                            <li>Remote Sensing</li>
+                        </ul>
+                    </div>
+                    <div class="skill-category">
+                        <h3>Tools</h3>
+                        <ul class="skill-list">
+                            <li>Total Station</li>
+                            <li>Web Design</li>
+                            <li>App Inventor</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>Projects</h2>
+                <div class="project-card">
+                    <h3>Vegetation Cover & Land Surface Temperature Analysis</h3>
+                    <p>Conducted GIS and Remote Sensing analysis using NDVI and LST indicators in Ismailia.</p>
+                </div>
+                <div class="project-card">
+                    <h3>Web Development Projects</h3>
+                    <p>Designed responsive websites using HTML, CSS, and JavaScript.</p>
+                </div>
+                <div class="project-card">
+                    <h3>Mobile App Projects</h3>
+                    <p>Developed educational apps using App Inventor.</p>
+                </div>
+            </section>
+
+            <!-- CERTIFICATES SECTION - UPDATED -->
+            <section>
+                <h2>Certifications</h2>
+                <p style="font-size: 0.85rem; color: #666; margin-bottom: 15px;">
+                    <i class="fas fa-hand-point-right"></i> Click on any certificate to view the image
+                </p>
+                
+                <div class="cert-list">
+                    <!-- UPDATE data-image FILENAME BELOW WITH YOUR ACTUAL IMAGE FILES -->
+                    <div class="cert-item" onclick="openModal(this)" data-image="intermediate_python.jpeg" data-title="Intermediate Python Programming - ITI">
+                        <i class="fas fa-certificate"></i>
+                        <span>Intermediate Python (ITI)</span>
+                        <span class="click-hint">View</span>
+                    </div>
+
+                    <div class="cert-item" onclick="openModal(this)" data-image="intro_programming.jpeg" data-title="Intro to Programming Using Python">
+                        <i class="fas fa-certificate"></i>
+                        <span>Intro to Programming Python</span>
+                        <span class="click-hint">View</span>
+                    </div>
+
+                    <div class="cert-item" onclick="openModal(this)" data-image="web_devolopment.jpeg" data-title="Front-End Web Development ">
+                        <i class="fas fa-certificate"></i>
+                        <span>Front-End Web Dev (162 Hrs)</span>
+                        <span class="click-hint">View</span>
+                    </div>
+
+                    <div class="cert-item" onclick="openModal(this)" data-image="arcGIS_programming.jpeg" data-title="ArcGIS Programming">
+                        <i class="fas fa-certificate"></i>
+                        <span>ArcGIS Level 1</span>
+                        <span class="click-hint">View</span>
+                    </div>
+
+                    <div class="cert-item" onclick="openModal(this)" data-image="remote_sensing.jpeg" data-title="Fundamentals of Remote Sensing">
+                        <i class="fas fa-certificate"></i>
+                        <span>Remote Sensing Level 1</span>
+                        <span class="click-hint">View</span>
+                    </div>
+
+                    <div class="cert-item" onclick="openModal(this)" data-image="leveling_device.jpeg" data-title="Surveying Instrument Training">
+                        <i class="fas fa-certificate"></i>
+                        <span>Surveying Instrument</span>
+                        <span class="click-hint">View</span>
+                    </div>
+                    
+                    <div class="cert-item" onclick="openModal(this)" data-image="NTA.jpeg" data-title="National Training Academy (NTA) – Participant in (I Am Also Responsible Initiative)">
+                        <i class="fas fa-certificate"></i>
+                        <span>Ana Aydan Masoul Initiative</span>
+                        <span class="click-hint">View</span>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>Soft Skills & Languages</h2>
+                <div class="soft-skills">
+                    <div class="soft-badge">Teamwork</div>
+                    <div class="soft-badge">Communication</div>
+                    <div class="soft-badge">Problem Solving</div>
+                    <div class="soft-badge">Time Management</div>
+                    <div class="soft-badge">Fast Learning</div>
+                    <div class="soft-badge">Adaptability</div>
+                    <div class="soft-badge">Responsibility</div>
+                </div>
+                <br>
+                <div class="lang-grid">
+                    <div class="lang-item"><span>Arabic:</span> Native</div>
+                    <div class="lang-item"><span>English:</span> Intermediate</div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- MODAL POPUP FOR CERTIFICATES -->
+    <div id="certModal" class="modal">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="certImage">
+        <div class="modal-caption" id="certCaption"></div>
+    </div>
+
+    <script>
+        // Get the modal elements
+        var modal = document.getElementById("certModal");
+        var modalImg = document.getElementById("certImage");
+        var modalCaption = document.getElementById("certCaption");
+
+        // Function to open modal
+        function openModal(element) {
+            var imageSrc = element.getAttribute('data-image');
+            var imageTitle = element.getAttribute('data-title');
+            
+            modal.style.display = "block";
+            modalImg.src = imageSrc;
+            modalCaption.innerHTML = imageTitle;
+        }
+
+        // Function to close modal
+        function closeModal() {
+            modal.style.display = "none";
+        }
+
+        // Close modal when clicking outside the image
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === "Escape") {
+                modal.style.display = "none";
+            }
+        });
+    </script>
+
+</body>
+</html>
